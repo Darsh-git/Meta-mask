@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Wallet UI Starter</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Wallet</h1>
+        <button class="ghost-btn" id="openConnect">Connect</button>
+      </header>
+
+      <section class="screen active" id="dashboardScreen" aria-labelledby="dashboardTitle">
+        <div class="network-row">
+          <label for="networkSelect" class="sr-only">Select network</label>
+          <select id="networkSelect">
+            <option>Ethereum Mainnet</option>
+            <option>Polygon</option>
+            <option>Arbitrum</option>
+            <option>Sepolia Testnet</option>
+          </select>
+        </div>
+
+        <h2 id="dashboardTitle" class="section-title">Home</h2>
+
+        <article class="card address-card">
+          <p class="muted">Wallet Address</p>
+          <p id="walletAddress">0xA21B...4FD9</p>
+        </article>
+
+        <article class="card balance-card">
+          <p class="muted">Total Balance</p>
+          <p class="balance-value">$12,487.21</p>
+          <p class="muted">≈ 4.9832 ETH</p>
+        </article>
+
+        <div class="action-row">
+          <button class="primary-btn" id="goToSend">Send</button>
+          <button class="secondary-btn" id="receiveBtn">Receive</button>
+        </div>
+
+        <section class="card token-list-card">
+          <div class="token-list-header">
+            <h3>Tokens</h3>
+          </div>
+          <ul class="token-list">
+            <li>
+              <div>
+                <p>ETH</p>
+                <span class="muted">Ethereum</span>
+              </div>
+              <div class="right">
+                <p>4.9832</p>
+                <span class="muted">$11,960.00</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p>USDC</p>
+                <span class="muted">USD Coin</span>
+              </div>
+              <div class="right">
+                <p>527.21</p>
+                <span class="muted">$527.21</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <p>DAI</p>
+                <span class="muted">Dai</span>
+              </div>
+              <div class="right">
+                <p>0.00</p>
+                <span class="muted">$0.00</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="screen" id="sendScreen" aria-labelledby="sendTitle">
+        <button class="text-btn" id="backToHome">← Back</button>
+        <h2 id="sendTitle" class="section-title">Send Transaction</h2>
+
+        <article class="card form-card">
+          <label for="recipient">Recipient Address</label>
+          <input
+            id="recipient"
+            type="text"
+            placeholder="0x..."
+            autocomplete="off"
+          />
+
+          <label for="amount">Amount (ETH)</label>
+          <input id="amount" type="number" min="0" step="0.0001" placeholder="0.10" />
+
+          <div class="gas-row">
+            <p class="muted">Estimated Gas Fee</p>
+            <p id="gasFee">0.0012 ETH (~$2.88)</p>
+          </div>
+
+          <button class="primary-btn" id="confirmSend">Confirm</button>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+      <div class="modal-card">
+        <h2 id="connectTitle">Connect Wallet</h2>
+        <p class="muted">Choose a wallet provider to connect to this app.</p>
+        <button class="primary-btn full">Connect Browser Wallet</button>
+        <button class="secondary-btn full">WalletConnect</button>
+        <button class="text-btn close-modal">Close</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-card">
+        <h2 id="confirmTitle">Confirm Transaction</h2>
+        <div class="summary-grid">
+          <p class="muted">From</p>
+          <p id="summaryFrom">0xA21B...4FD9</p>
+          <p class="muted">To</p>
+          <p id="summaryTo">-</p>
+          <p class="muted">Amount</p>
+          <p id="summaryAmount">-</p>
+          <p class="muted">Gas Fee</p>
+          <p id="summaryGas">0.0012 ETH</p>
+        </div>
+        <button class="primary-btn full">Approve & Send</button>
+        <button class="text-btn close-modal">Cancel</button>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
